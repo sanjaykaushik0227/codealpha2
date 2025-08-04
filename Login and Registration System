@@ -1,0 +1,56 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+bool isUsernameTaken(const string& username) {
+    ifstream file("users.txt");
+    string user, pass;
+    while (file >> user >> pass) {
+        if (user == username) return true;
+    }
+    return false;
+}
+void registerUser() {
+    string username, password;
+    cout << "enter new username: ";
+    cin >> username;
+    cout << "enter new password: ";
+    cin >> password;
+    if (isUsernameTaken(username)) {
+        cout << "username already taken. try a different one.\n";
+        return;
+    }
+    ofstream file("users.txt", ios::app);
+    file << username << " " << password << endl;
+    cout << "registration successful!\n";
+}
+bool loginUser() {
+    string username, password;
+    cout << "enter username: ";
+    cin >> username;
+    cout << "enter password: ";
+    cin >> password;
+    ifstream file("users.txt");
+    string user, pass;
+    while (file >> user >> pass) {
+        if (user == username && pass == password) {
+            cout << "login successful!\n";
+            return true;
+        }
+    }
+    cout << "login failed. invalid username or password.\n";
+    return false;
+}
+int main() {
+    int choice;
+    cout << "1. register\n2. login\nEnter your choice: ";
+    cin >> choice;
+    if (choice == 1) {
+        registerUser();
+    } else if (choice == 2) {
+        loginUser();
+    } else {
+        cout << "invalid choice.\n";
+    }
+    return 0;
+}
